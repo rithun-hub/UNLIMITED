@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none" role="img" aria-label="UNLIMITED">
+  <defs>
+    <linearGradient id="ul-dark-grad-main" x1="52" y1="84" x2="308" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B2FF2" />
+      <stop offset="50%" stop-color="#2952F2" />
+      <stop offset="100%" stop-color="#14A8D8" />
+    </linearGradient>
+    <linearGradient id="ul-dark-grad-under" x1="60" y1="36" x2="300" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5E20C2" />
+      <stop offset="50%" stop-color="#1D3BB8" />
+      <stop offset="100%" stop-color="#0E82AA" />
+    </linearGradient>
+    <filter id="ul-dark-shadow" x="140" y="50" width="80" height="68" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#08090D" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <g transform="translate(52, 12)">
+    <path
+      d="M128 72 C106 41, 80 28, 56 28 C29 28, 16 47, 16 72 C16 97, 29 116, 56 116 C80 116, 102 103, 120 82"
+      stroke="url(#ul-dark-grad-main)"
+      stroke-width="20"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M128 72 C150 103, 176 116, 200 116 C227 116, 240 97, 240 72 C240 47, 227 28, 200 28 C176 28, 154 41, 136 62"
+      stroke="url(#ul-dark-grad-under)"
+      stroke-width="20"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M108 94 C120 81, 136 63, 148 50 C166 31, 182 28, 200 28 C227 28, 240 47, 240 72 C240 97, 227 116, 200 116 C174 116, 150 101, 128 72 C106 43, 82 28, 56 28 C29 28, 16 47, 16 72 C16 97, 29 116, 56 116 C76 116, 94 107, 108 94 Z"
+      stroke="url(#ul-dark-grad-main)"
+      stroke-width="20"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+      filter="url(#ul-dark-shadow)"
+    />
+  </g>
+
+  <text
+    x="184"
+    y="194"
+    text-anchor="middle"
+    fill="#08090D"
+    font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    font-size="30"
+    font-weight="600"
+    letter-spacing="10"
+  >UNLIMITED</text>
+</svg>

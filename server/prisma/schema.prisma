@@ -1,0 +1,300 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(uuid())
+  email            String    @unique
+  username         String    @unique
+  displayName      String
+  passwordHash     String
+  avatarUrl        String?
+  bio              String?
+  isOnline         Boolean   @default(false)
+  lastSeenAt       DateTime  @default(now())
+  twoFactorEnabled Boolean   @default(false)
+  twoFactorSecret  String?
+  googleId         String?   @unique
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  sessions              Session[]
+  passwordResetTokens   PasswordResetToken[]
+  devices               Device[]
+  preferences           UserPreference?
+  sentContacts          Contact[]             @relation("ContactRequester")
+  receivedContacts      Contact[]             @relation("ContactTarget")
+  conversationMembers   ConversationMember[]
+  messages              Message[]
+  roomMembers           RoomMember[]
+  createdRooms          PrivateRoom[]         @relation("RoomCreator")
+  qrInvitations         QrInvitation[]
+  sentTransfers         Transfer[]            @relation("TransferSender")
+  receivedTransfers     Transfer[]            @relation("TransferReceiver")
+  notifications         Notification[]
+
+  @@index([username])
+  @@index([email])
+}
+
+model UserPreference {
+  id                     String   @id @default(uuid())
+  userId                 String   @unique
+  theme                  String   @default("system") // light | dark | system
+  readReceiptsEnabled    Boolean  @default(true)
+  showOnlineStatus       Boolean  @default(true)
+  discoverableNearby     Boolean  @default(true)
+  notifyTransfers        Boolean  @default(true)
+  notifyMessages         Boolean  @default(true)
+  notifyRooms            Boolean  @default(true)
+  updatedAt              DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id               String    @id @default(uuid())
+  userId           String
+  deviceId         String?
+  refreshTokenHash String    @unique
+  userAgent        String?
+  ipAddress        String?
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device Device? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Device {
+  id           String    @id @default(uuid())
+  userId       String
+  deviceName   String
+  deviceType   String    @default("web") // desktop | laptop | mobile | tablet | web
+  os           String
+  browser      String?
+  isOnline     Boolean   @default(false)
+  localIpHint  String?
+  lastActiveAt DateTime  @default(now())
+  createdAt    DateTime  @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions Session[]
+
+  @@index([userId])
+}
+
+model Contact {
+  id          String   @id @default(uuid())
+  requesterId String
+  targetId    String
+  status      String   @default("accepted") // pending | accepted | blocked
+  createdAt   DateTime @default(now())
+
+  requester User @relation("ContactRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  target    User @relation("ContactTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, targetId])
+  @@index([targetId])
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members   ConversationMember[]
+  messages  Message[]
+  transfers Transfer[]
+}
+
+model ConversationMember {
+  id             String    @id @default(uuid())
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+  joinedAt       DateTime  @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model PrivateRoom {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  name        String
+  description String?
+  imageUrl    String?
+  isPrivate   Boolean  @default(true)
+  creatorId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  creator     User           @relation("RoomCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  members     RoomMember[]
+  messages    Message[]
+  transfers   Transfer[]
+  invitations QrInvitation[]
+
+  @@index([creatorId])
+}
+
+model RoomMember {
+  id       String   @id @default(uuid())
+  roomId   String
+  userId   String
+  role     String   @default("member") // owner | admin | member
+  joinedAt DateTime @default(now())
+
+  room PrivateRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String    @id @default(uuid())
+  conversationId String?
+  roomId         String?
+  senderId       String
+  content        String
+  messageType    String    @default("text") // text | file | voice | system
+  deliveryStatus String    @default("sent") // sent | delivered | read
+  deletedAt      DateTime?
+  createdAt      DateTime  @default(now())
+
+  conversation Conversation?       @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  room         PrivateRoom?        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender       User                @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  attachments  MessageAttachment[]
+
+  @@index([conversationId, createdAt])
+  @@index([roomId, createdAt])
+  @@index([senderId])
+}
+
+model MessageAttachment {
+  id         String  @id @default(uuid())
+  messageId  String
+  fileName   String
+  mimeType   String
+  sizeBytes  BigInt
+  transferId String?
+  url        String?
+
+  message  Message   @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  transfer Transfer? @relation(fields: [transferId], references: [id], onDelete: SetNull)
+
+  @@index([messageId])
+}
+
+model QrInvitation {
+  id           String    @id @default(uuid())
+  token        String    @unique
+  type         String    // nearby_pair | global_transfer | room_invite | user_profile
+  creatorId    String
+  roomId       String?
+  transferId   String?
+  passwordHash String?
+  maxUses      Int?
+  useCount     Int       @default(0)
+  metadata     Json?
+  expiresAt    DateTime?
+  revokedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  creator  User         @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  room     PrivateRoom? @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  transfer Transfer?    @relation(fields: [transferId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([creatorId])
+}
+
+model Transfer {
+  id               String    @id @default(uuid())
+  senderId         String
+  receiverId       String?
+  roomId           String?
+  conversationId   String?
+  scope            String    @default("global") // nearby | global | room | chat
+  connectionMode   String    @default("p2p_webrtc") // p2p_webrtc | local_network | relay_fallback
+  status           String    @default("pending") // pending | connecting | waiting_approval | transferring | paused | reconnecting | completed | failed | cancelled
+  totalSizeBytes   BigInt
+  transferredBytes BigInt    @default(0)
+  speedBytesPerSec Int       @default(0)
+  etaSeconds       Int?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  sender       User                @relation("TransferSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver     User?               @relation("TransferReceiver", fields: [receiverId], references: [id], onDelete: SetNull)
+  room         PrivateRoom?        @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  conversation Conversation?       @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  files        TransferFile[]
+  invitations  QrInvitation[]
+  attachments  MessageAttachment[]
+
+  @@index([senderId, createdAt])
+  @@index([receiverId, createdAt])
+  @@index([status])
+}
+
+model TransferFile {
+  id              String  @id @default(uuid())
+  transferId      String
+  originalName    String
+  mimeType        String
+  sizeBytes       BigInt
+  sha256Hash      String?
+  chunkSize       Int
+  totalChunks     Int
+  completedChunks Int     @default(0)
+
+  transfer Transfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+
+  @@index([transferId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  metadata  Json?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+}

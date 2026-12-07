@@ -1,0 +1,23 @@
+{
+  "name": "unlimited-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UNLIMITED — Next-Generation File Sharing and Communication Platform. Share Without Limits.",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "build": "npm --workspace=shared run build && npm --workspace=server run build && npm --workspace=client run build",
+    "typecheck": "npm --workspace=shared run typecheck && npm --workspace=server run typecheck && npm --workspace=client run typecheck",
+    "test": "npm --workspace=server run test && npm --workspace=client run test",
+    "db:generate": "npm --workspace=server run db:generate",
+    "db:migrate": "npm --workspace=server run db:migrate",
+    "db:deploy": "npm --workspace=server run db:deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

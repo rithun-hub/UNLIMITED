@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 144" fill="none" role="img" aria-label="UNLIMITED Infinity Symbol">
+  <defs>
+    <linearGradient id="unlimited-grad-main" x1="16" y1="72" x2="240" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#873BFF" />
+      <stop offset="50%" stop-color="#315BFF" />
+      <stop offset="100%" stop-color="#25C8F5" />
+    </linearGradient>
+    <linearGradient id="unlimited-grad-under" x1="24" y1="30" x2="232" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B28D9" />
+      <stop offset="50%" stop-color="#2244CC" />
+      <stop offset="100%" stop-color="#1798C4" />
+    </linearGradient>
+    <linearGradient id="unlimited-highlight" x1="40" y1="24" x2="216" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B589FF" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#6D8DFF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#7EE2FF" stop-opacity="0.55" />
+    </linearGradient>
+    <filter id="center-shadow" x="92" y="42" width="72" height="60" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#04050A" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Under-crossing ribbon strand (top-left to bottom-right through center) -->
+  <path
+    d="M128 72 C106 41, 80 28, 56 28 C29 28, 16 47, 16 72 C16 97, 29 116, 56 116 C80 116, 102 103, 120 82"
+    stroke="url(#unlimited-grad-main)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M128 72 C150 103, 176 116, 200 116 C227 116, 240 97, 240 72 C240 47, 227 28, 200 28 C176 28, 154 41, 136 62"
+    stroke="url(#unlimited-grad-under)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Over-crossing continuous ribbon strand (bottom-left to top-right through center) -->
+  <path
+    d="M108 94 C120 81, 136 63, 148 50 C166 31, 182 28, 200 28 C227 28, 240 47, 240 72 C240 97, 227 116, 200 116 C174 116, 150 101, 128 72 C106 43, 82 28, 56 28 C29 28, 16 47, 16 72 C16 97, 29 116, 56 116 C76 116, 94 107, 108 94 Z"
+    stroke="url(#unlimited-grad-main)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    filter="url(#center-shadow)"
+  />
+
+  <!-- Subtle dimensional inner bevel highlight -->
+  <path
+    d="M56 32 C33 32, 20 49, 20 72 C20 95, 33 112, 56 112 C79 112, 102 98, 124 72 C146 46, 169 32, 200 32 C223 32, 236 49, 236 72"
+    stroke="url(#unlimited-highlight)"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

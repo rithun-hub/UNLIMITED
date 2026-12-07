@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="UNLIMITED App Icon">
+  <defs>
+    <linearGradient id="app-bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111318" />
+      <stop offset="100%" stop-color="#08090D" />
+    </linearGradient>
+    <linearGradient id="app-grad-main" x1="16" y1="72" x2="240" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#873BFF" />
+      <stop offset="50%" stop-color="#315BFF" />
+      <stop offset="100%" stop-color="#25C8F5" />
+    </linearGradient>
+    <linearGradient id="app-grad-under" x1="24" y1="30" x2="232" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B28D9" />
+      <stop offset="50%" stop-color="#2244CC" />
+      <stop offset="100%" stop-color="#1798C4" />
+    </linearGradient>
+    <filter id="app-shadow" x="92" y="42" width="72" height="60" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#04050A" flood-opacity="0.65" />
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#app-bg)" />
+  <g transform="translate(112, 287) scale(3.125)">
+    <path
+      d="M128 72 C106 41, 80 28, 56 28 C29 28, 16 47, 16 72 C16 97, 29 116, 56 116 C80 116, 102 103, 120 82"
+      stroke="url(#app-grad-main)"
+      stroke-width="20"
+      stroke-linecap="round"
+    />
+    <path
+      d="M128 72 C150 103, 176 116, 200 116 C227 116, 240 97, 240 72 C240 47, 227 28, 200 28 C176 28, 154 41, 136 62"
+      stroke="url(#app-grad-under)"
+      stroke-width="20"
+      stroke-linecap="round"
+    />
+    <path
+      d="M108 94 C120 81, 136 63, 148 50 C166 31, 182 28, 200 28 C227 28, 240 47, 240 72 C240 97, 227 116, 200 116 C174 116, 150 101, 128 72 C106 43, 82 28, 56 28 C29 28, 16 47, 16 72 C16 97, 29 116, 56 116 C76 116, 94 107, 108 94 Z"
+      stroke="url(#app-grad-main)"
+      stroke-width="20"
+      stroke-linecap="round"
+      fill="none"
+      filter="url(#app-shadow)"
+    />
+  </g>
+</svg>
