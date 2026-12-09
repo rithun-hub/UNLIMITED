@@ -3,7 +3,7 @@ services:
     name: unlimited-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm --workspace=shared run build && npm --workspace=server run db:generate && npm --workspace=server run build
+    buildCommand: npm install --include=dev && npm --workspace=shared run build && npm --workspace=server run db:generate && npm --workspace=server run build
     startCommand: npm --workspace=server run db:deploy && npm --workspace=server run start
     healthCheckPath: /api/health
     envVars:
